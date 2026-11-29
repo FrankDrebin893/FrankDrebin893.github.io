@@ -4,15 +4,15 @@ date: "2026-11-14"
 description: What I learned turning my hobby repository into a small software factory, from agent stations and feedback loops to least privilege, human gates and where the limits still show.
 ---
 
-In my [last post](/blog/ai-a-year-in-review/) I wrote that cloud-run agentic workflows were the next step for me. Since then I've built one for my audio plugin hobby project, [HØJT](https://github.com/FrankDrebin893/hojt-audio).
+In my [last post](/blog/ai-a-year-in-review/) I wrote that cloud-run agentic workflows were the next step for me. Since then I've built one for my audio plugin hobby project, [Højte Audio](https://hojte.net/hojte-audio/) ([source on GitHub](https://github.com/FrankDrebin893/hojte-audio)).
 
 Lately, I've been very interested in the idea of a *software factory*. Ideas go in one end, released changes come out the other, and agents do most of the work in between. The interesting shift is that the factory itself becomes the thing you work on. It makes it essential to constantly think about process. Process flows that would normally seem naive or overly idealistic — because all the manual steps and handoffs would put far too much cognitive load on developers — become practical when you can model the whole flow and hand it over to agents. While you can still get involved in the code, your main focus shifts to understanding the architecture and design of the solution, what it needs to be properly tested, deployed and informed by user feedback, and making sure the process runs smoothly so you can achieve a much higher output. And the better that process gets, the easier it becomes to transfer that knowledge to other systems — which, in my opinion, might be just about any system.
 
-This post walks through how the factory in hojt-audio is put together: the stations, the feedback loops, how I keep a human in the loop where it matters, and where the setup still struggles. It's a one-person hobby project where mistakes are cheap, which has made it a great sandbox for testing these ideas before applying them to heavier production systems at work in a later post.
+This post walks through how the factory in hojte-audio is put together: the stations, the feedback loops, how I keep a human in the loop where it matters, and where the setup still struggles. It's a one-person hobby project where mistakes are cheap, which has made it a great sandbox for testing these ideas before applying them to heavier production systems at work in a later post.
 
-## The factory in hojt-audio
+## The factory in hojte-audio
 
-![The software factory in hojt-audio](./images/hojt-audio-factory.svg)
+![The software factory in hojte-audio](./images/hojt-audio-factory.svg)
 
 The whole thing runs on plain GitHub and my Claude Code Pro subscription: issues, labels, a project board, Actions and branch protection. The agents are scheduled Claude Code tasks that each run a skill from the repository:
 
@@ -68,7 +68,7 @@ Each workflow gets only the permissions its job needs. The weekly checks workflo
 
 ### Put human gates where the risk is
 
-Requiring a human at every step turns the human into the bottleneck again. In hojt-audio there are exactly two human gates: approving the *intent* (the spec) and validating and tagging the *release*. The Release Manager does all the preparation, but the pull request it opens has auto-merge turned off, and only a tag I push publishes anything. Everything between those two gates is automated and verified by checks.
+Requiring a human at every step turns the human into the bottleneck again. In hojte-audio there are exactly two human gates: approving the *intent* (the spec) and validating and tagging the *release*. The Release Manager does all the preparation, but the pull request it opens has auto-merge turned off, and only a tag I push publishes anything. Everything between those two gates is automated and verified by checks.
 
 ### Make the gate hard to rubber-stamp
 
